@@ -1,0 +1,358 @@
+/* ═══════════════════════════════════════════════════
+   Marketing Automation Page
+   ═══════════════════════════════════════════════════ */
+
+.ma-page {
+    padding-top: 100px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+    color: var(--text-light);
+    font-family: var(--font-sans);
+}
+
+.ma-section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.ma-section-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 0.8rem;
+    letter-spacing: -0.02em;
+}
+
+.ma-section-sub {
+    font-size: 1.05rem;
+    color: var(--text-gray-400);
+    margin: 0 auto;
+    max-width: 680px;
+    line-height: 1.7;
+}
+
+.ma-label {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--neon-accent);
+    margin-bottom: 0.75rem;
+    font-family: var(--font-mono);
+}
+
+.ma-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--neon-accent);
+    margin-bottom: 1.2rem;
+    padding: 0.3rem 1rem;
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    border-radius: 50px;
+    background: rgba(0, 240, 255, 0.06);
+}
+
+.ma-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: var(--neon-accent);
+    color: #000;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: box-shadow 0.25s, transform 0.2s;
+}
+
+.ma-cta-btn:hover {
+    box-shadow: 0 0 24px rgba(0, 240, 255, 0.55);
+    transform: translateY(-2px);
+}
+
+.ma-service-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--neon-accent);
+    text-decoration: none;
+    transition: gap 0.2s;
+    margin-top: 0.5rem;
+}
+.ma-service-cta:hover { gap: 0.6rem; }
+
+/* ── Hero ─── */
+.ma-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 5rem;
+    max-width: 940px;
+    margin: 0 auto;
+}
+
+.ma-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.ma-hero-title {
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin: 0;
+}
+
+.ma-hero-subtitle {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--text-gray-400);
+    max-width: 680px;
+    margin: 0;
+}
+
+/* ── Content Development ─── */
+.ma-content-dev {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.ma-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.ma-col-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.ma-col-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.ma-col-sub {
+    font-size: 0.9rem;
+    color: var(--neon-accent);
+    font-weight: 600;
+    margin: 0;
+}
+
+.ma-col-body {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--text-gray-400);
+    margin: 0.25rem 0 0;
+}
+
+.ma-col-card {
+    padding: 2rem;
+}
+
+.ma-checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ma-checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+.ma-check {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(0, 240, 255, 0.1);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    color: var(--neon-accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Web Development ─── */
+.ma-webdev {
+    padding: 4rem 2rem 5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.ma-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ma-faq-item {
+    padding: 1.4rem 1.75rem;
+    cursor: pointer;
+    transition: border-color 0.25s;
+}
+
+.ma-faq-item.open {
+    border-color: rgba(0, 240, 255, 0.3);
+}
+
+.ma-faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.ma-faq-chevron {
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    color: var(--text-gray-400);
+}
+
+.ma-faq-item.open .ma-faq-chevron {
+    transform: rotate(180deg);
+    color: var(--neon-accent);
+}
+
+.ma-faq-answer {
+    font-size: 0.93rem;
+    line-height: 1.75;
+    color: var(--text-gray-400);
+    margin: 1rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+/* ── Automation Steps ─── */
+.ma-automation {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.ma-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.ma-step-card {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    transition: border-color 0.25s, transform 0.25s;
+    position: relative;
+    overflow: hidden;
+}
+
+.ma-step-card:hover {
+    border-color: var(--glass-border-hover);
+    transform: translateY(-4px);
+}
+
+.ma-step-number {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--neon-accent);
+    opacity: 0.7;
+}
+
+.ma-step-icon { font-size: 2rem; }
+
+.ma-step-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+.ma-step-text {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--text-gray-400);
+    margin: 0;
+}
+
+/* ── CTA Banner ─── */
+.ma-cta-banner {
+    padding: 4rem 2rem 6rem;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.ma-cta-panel {
+    padding: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+    border-color: rgba(0, 240, 255, 0.18) !important;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0, 240, 255, 0.07) 0%, transparent 70%), var(--glass-bg);
+}
+
+.ma-cta-title {
+    font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.ma-cta-sub {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-gray-400);
+    max-width: 560px;
+    margin: 0;
+}
+
+/* ── Responsive ─── */
+@media (max-width: 768px) {
+    .ma-two-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .ma-hero { padding: 4rem 1.25rem 3rem; }
+    .ma-content-dev, .ma-webdev, .ma-automation, .ma-cta-banner {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+    .ma-cta-panel { padding: 2.5rem 1.5rem; }
+}

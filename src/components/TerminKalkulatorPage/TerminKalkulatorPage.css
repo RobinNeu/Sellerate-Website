@@ -1,0 +1,221 @@
+.tk-page {
+  padding-top: 100px;
+  min-height: 100vh;
+  color: var(--text-light);
+}
+
+.tk-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ── Hero ── */
+.tk-hero {
+  padding: 5rem 2rem 3rem;
+  text-align: center;
+}
+
+.tk-hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 850;
+  margin-bottom: 1.5rem;
+}
+
+.tk-hero-subtitle {
+  font-size: 1.15rem;
+  color: var(--text-gray-400);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.tk-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--neon-accent);
+  margin-bottom: 1rem;
+}
+
+/* ── Grid ── */
+.tk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  padding: 4rem 0 8rem;
+  align-items: start;
+}
+
+/* ── Inputs ── */
+.tk-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.tk-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tk-group-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fff;
+  opacity: 0.5;
+  margin: 0;
+}
+
+.tk-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tk-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.tk-current-val {
+  color: var(--neon-accent);
+  font-family: var(--font-mono);
+}
+
+/* Custom Range Input */
+input[type=range].tk-slider,
+.tk-control input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: var(--neon-accent);
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -7px;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+/* ── Results Card ── */
+.tk-result-card {
+  padding: 3.5rem 2.5rem;
+  text-align: center;
+  border-color: rgba(0, 240, 255, 0.2) !important;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%), var(--glass-bg);
+}
+
+.tk-result-header p {
+  font-size: 1rem;
+  color: var(--text-gray-400);
+  margin-bottom: 1rem;
+}
+
+.tk-main-result {
+  font-size: 3.5rem;
+  font-weight: 850;
+  color: var(--neon-accent);
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+}
+
+.tk-result-explanation {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-gray-400);
+  margin-bottom: 3rem;
+  padding: 0 1rem;
+}
+
+.tk-result-explanation strong {
+  color: #fff;
+}
+
+.tk-what-if-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.25rem;
+}
+
+.tk-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.tk-toggle {
+  padding: 0.6rem 1rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-gray-400);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tk-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.tk-toggle.active {
+  background: rgba(0, 240, 255, 0.15);
+  border-color: var(--neon-accent);
+  color: var(--neon-accent);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+.tk-bottom-cta {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.tk-bottom-cta p {
+  color: var(--text-gray-400);
+  margin-bottom: 1rem;
+}
+
+.tk-cta-link {
+  color: var(--neon-accent);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.tk-cta-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .tk-grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+}

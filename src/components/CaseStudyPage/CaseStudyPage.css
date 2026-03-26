@@ -1,0 +1,57 @@
+.case-study-page {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10rem 2rem 8rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.case-study-page-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.case-study-page-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #00E1FF;
+}
+
+.case-study-page-headline {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin: 0;
+    color: #fff;
+}
+
+.case-study-page-body {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.75;
+    max-width: 60ch;
+    margin: 0;
+}
+
+.case-study-page-cta {
+    display: inline-block;
+    color: #00E1FF;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 225, 255, 0.3);
+    padding-bottom: 2px;
+    width: fit-content;
+    transition: all 0.3s ease;
+}
+
+.case-study-page-cta:hover {
+    color: #fff;
+    border-bottom-color: #fff;
+}

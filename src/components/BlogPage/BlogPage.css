@@ -1,0 +1,11 @@
+.blog-page-container {
+    padding-top: 100px;
+    min-height: 100vh;
+    background: transparent;
+    position: relative;
+    z-index: 2;
+}
+
+.blog-page-container .blog-section {
+    padding-top: 4rem;
+}

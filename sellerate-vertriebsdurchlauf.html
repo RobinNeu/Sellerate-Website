@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertriebsdurchlauf – Sellerate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:     #0d0d0d;
+  --bg2:    #151515;
+  --border: rgba(255,255,255,0.07);
+  --amber:  #EF9F27;
+  --red:    #E24B4A;
+  --text:   #ede9e1;
+  --muted:  #6e6a65;
+  --H: 'Barlow Condensed', sans-serif;
+  --B: 'Barlow', sans-serif;
+  --M: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--B);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* NAV – fixed, thin */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 16px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(13,13,13,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-family: var(--H); font-weight: 800; font-size: 17px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--text); text-decoration: none;
+}
+.logo span { color: var(--amber); }
+.nav-btn {
+  font-family: var(--H); font-weight: 700; font-size: 13px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 9px 22px; background: var(--amber); color: #0d0d0d;
+  border: none; cursor: pointer; text-decoration: none;
+}
+.nav-btn:hover { opacity: 0.85; }
+
+/* PANEL – each is one full viewport */
+.panel {
+  min-height: 100svh;
+  scroll-snap-align: start;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 100px 40px 60px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.panel.center { align-items: center; text-align: center; }
+
+.inner { max-width: 820px; width: 100%; margin: 0 auto; }
+.inner.narrow { max-width: 600px; }
+.inner.wide { max-width: 1040px; }
+
+/* TYPOGRAPHY */
+.kicker {
+  font-family: var(--M); font-size: 11px; color: var(--amber);
+  letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.kicker::before { content: ''; width: 20px; height: 1px; background: var(--amber); }
+
+h1 {
+  font-family: var(--H); font-weight: 800;
+  font-size: clamp(56px, 9vw, 100px);
+  line-height: 0.93; text-transform: uppercase;
+  margin-bottom: 32px; letter-spacing: -0.01em;
+}
+h1 em { font-style: normal; color: var(--amber); display: block; }
+
+h2 {
+  font-family: var(--H); font-weight: 800;
+  font-size: clamp(42px, 6.5vw, 76px);
+  line-height: 0.95; text-transform: uppercase;
+  margin-bottom: 24px;
+}
+h2 em { font-style: normal; color: var(--amber); }
+
+.body-l {
+  font-size: 19px; color: var(--muted); line-height: 1.65; max-width: 520px;
+}
+.body-l strong { color: var(--text); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--H); font-weight: 700; font-size: 17px;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 18px 38px; background: var(--amber); color: #0d0d0d;
+  border: none; cursor: pointer; text-decoration: none;
+  transition: opacity 0.15s, transform 0.1s;
+  margin-top: 40px;
+}
+.btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+/* SCROLL HINT */
+.scroll-hint {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  font-family: var(--M); font-size: 11px; color: var(--muted);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.scroll-hint::after {
+  content: '';
+  width: 1px; height: 32px; background: var(--muted);
+  animation: drop 1.6s ease-in-out infinite;
+}
+@keyframes drop {
+  0%   { transform: scaleY(0); transform-origin: top; opacity: 0; }
+  40%  { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+}
+
+/* ── PANEL: THREE NUMBERS ── */
+.three-nums {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  width: 100%;
+}
+.num-col {
+  background: var(--bg2); padding: 44px 36px;
+  border-top: 2px solid var(--border); transition: border-color 0.2s;
+}
+.num-col:hover { border-top-color: var(--amber); }
+.num-kicker {
+  font-family: var(--M); font-size: 11px; color: var(--muted);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px;
+}
+.before {
+  font-family: var(--H); font-weight: 800; font-size: 28px;
+  color: var(--red); text-decoration: line-through;
+  text-decoration-color: rgba(226,75,74,0.35); display: block;
+}
+.after {
+  font-family: var(--H); font-weight: 800;
+  font-size: clamp(48px, 5.5vw, 72px);
+  color: var(--amber); line-height: 1; display: block; margin-top: 4px;
+}
+.num-note {
+  font-family: var(--M); font-size: 11px; color: var(--muted);
+  margin-top: 12px; letter-spacing: 0.04em;
+}
+
+/* ── PANEL: PROBLEM LIST ── */
+.prob-list { list-style: none; width: 100%; margin-top: 12px; }
+.prob-list li {
+  display: grid; grid-template-columns: 32px 1fr;
+  gap: 20px; align-items: baseline;
+  padding: 22px 0; border-bottom: 1px solid var(--border);
+  font-size: 18px; line-height: 1.5;
+}
+.prob-list li:first-child { border-top: 1px solid var(--border); }
+.prob-n { font-family: var(--M); font-size: 11px; color: var(--muted); }
+
+/* ── PANEL: PHASE (one per panel) ── */
+.phase-block { width: 100%; }
+.phase-header {
+  display: flex; align-items: baseline; gap: 24px; margin-bottom: 32px;
+}
+.phase-num { font-family: var(--M); font-size: 12px; color: var(--muted); letter-spacing: 0.1em; }
+.phase-weeks { font-family: var(--M); font-size: 12px; color: var(--amber); }
+.phase-name {
+  font-family: var(--H); font-weight: 800;
+  font-size: clamp(48px, 7vw, 86px);
+  text-transform: uppercase; line-height: 0.95;
+  margin-bottom: 24px;
+}
+.phase-body { font-size: 18px; color: var(--muted); max-width: 540px; line-height: 1.65; }
+.phase-body strong { color: var(--text); }
+.phase-result {
+  margin-top: 32px; padding: 18px 24px;
+  border-left: 2px solid var(--amber);
+  font-family: var(--M); font-size: 13px; color: var(--amber);
+  letter-spacing: 0.03em; max-width: 480px;
+}
+
+/* ── PANEL: PRICE ── */
+.price-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; width: 100%; align-items: start;
+}
+.price-num {
+  font-family: var(--H); font-weight: 800;
+  font-size: clamp(72px, 10vw, 120px);
+  color: var(--amber); line-height: 1; margin-bottom: 8px;
+}
+.price-label {
+  font-family: var(--M); font-size: 12px; color: var(--muted);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 36px;
+}
+.inc { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.inc li {
+  font-size: 16px; color: var(--muted);
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.inc li::before { content: '—'; color: var(--amber); flex-shrink: 0; }
+.commit {
+  border-top: 1px solid var(--border); padding-top: 32px; margin-top: 40px;
+}
+.commit-label {
+  font-family: var(--M); font-size: 11px; color: var(--amber);
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px;
+}
+.commit p { font-size: 17px; color: var(--muted); line-height: 1.7; }
+.commit strong { color: var(--text); }
+
+/* FOOTER */
+footer {
+  scroll-snap-align: start;
+  padding: 28px 40px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+footer p { font-family: var(--M); font-size: 12px; color: var(--muted); }
+
+/* RESPONSIVE */
+@media (max-width: 680px) {
+  .panel { padding: 88px 24px 56px; }
+  .three-nums { grid-template-columns: 1fr; }
+  .price-layout { grid-template-columns: 1fr; gap: 40px; }
+  nav { padding: 14px 20px; }
+  footer { padding: 24px; flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">Selle<span>rate</span></a>
+  <a class="nav-btn" href="#cta">Gespräch anfragen</a>
+</nav>
+
+
+<!-- 01 – HERO -->
+<div class="panel" id="hero">
+  <div class="inner">
+    <p class="kicker">Vertriebsdurchlauf — 90 Tage</p>
+    <h1>Mehr Aufträge.<br><em>Gleiche<br>Mannschaft.</em></h1>
+    <p class="body-l">
+      <strong>Der Umsatz geht nicht verloren, weil zu wenig Anfragen kommen.</strong><br>
+      Er geht verloren, weil zwischen Anfrage und Auftrag täglich Geld liegenbleibt.
+    </p>
+    <a class="btn" href="#cta">Gespräch anfragen →</a>
+  </div>
+  <div class="scroll-hint">Scrollen</div>
+</div>
+
+
+<!-- 02 – BEWEIS (Case Study Zahlen) -->
+<div class="panel" id="beweis">
+  <div class="inner wide">
+    <p class="kicker">Aus der Praxis — Maschinenbauer Deutschland</p>
+    <div class="three-nums">
+      <div class="num-col">
+        <p class="num-kicker">Reaktionszeit auf Anfragen</p>
+        <span class="before">2 Tage</span>
+        <span class="after">&lt;4h</span>
+        <p class="num-note">nach 90 Tagen</p>
+      </div>
+      <div class="num-col">
+        <p class="num-kicker">Angebotsdurchlaufzeit</p>
+        <span class="before">5 Tage</span>
+        <span class="after">1 Tag</span>
+        <p class="num-note">gleicher Kunde</p>
+      </div>
+      <div class="num-col">
+        <p class="num-kicker">Marketing-Maßnahmen aktiv</p>
+        <span class="before">0</span>
+        <span class="after">+6</span>
+        <p class="num-note">Low Hanging Fruits</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- 03 – PROBLEM -->
+<div class="panel" id="problem">
+  <div class="inner">
+    <p class="kicker">Warum es passiert</p>
+    <h2>Der Umsatz geht<br>im Prozess <em>verloren.</em></h2>
+    <ul class="prob-list">
+      <li><span class="prob-n">01</span><span>Anfragen bleiben zu lange liegen. Wer zuerst antwortet, gewinnt – nicht wer am besten ist.</span></li>
+      <li><span class="prob-n">02</span><span>Angebote dauern Tage. Bis sie rausgehen, hat der Wettbewerber schon abgeschlossen.</span></li>
+      <li><span class="prob-n">03</span><span>Follow-ups passieren nicht systematisch. Leads erkälten, Abschlussquoten sinken.</span></li>
+      <li><span class="prob-n">04</span><span>Marketing und Vertrieb übergeben Leads aneinander vorbei. Potenzial bleibt ungenutzt.</span></li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- 04 – WAS WIR NICHT SIND -->
+<div class="panel" id="nicht">
+  <div class="inner narrow">
+    <p class="kicker">Was das nicht ist</p>
+    <h2>Kein Workshop.<br>Kein <em>Deck.</em><br>Keine Theorie.</h2>
+    <p class="body-l" style="margin-top: 16px;">
+      Wir sitzen nicht im Besprechungsraum und zeigen Ihnen, was Sie falsch machen.<br><br>
+      Wir gehen rein, arbeiten 90 Tage direkt mit Ihrem Team – und bauen gemeinsam das, was fehlt.
+    </p>
+  </div>
+</div>
+
+
+<!-- 05 – PHASE 01 -->
+<div class="panel" id="phase1">
+  <div class="inner">
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">Phase 01 / 03</span>
+        <span class="phase-weeks">Woche 1–2</span>
+      </div>
+      <p class="phase-name">Engpass<br>finden.</p>
+      <p class="phase-body">
+        Wir analysieren Ihren Vertriebsprozess von Anfrage bis Abschluss.
+        <strong>Wo geht konkret Geld verloren?</strong> Wir priorisieren nach Impact – nicht nach Aufwand.
+      </p>
+      <p class="phase-result">Ergebnis: Klarer Maßnahmenplan. Kein Folienstack.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- 06 – PHASE 02 -->
+<div class="panel" id="phase2">
+  <div class="inner">
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">Phase 02 / 03</span>
+        <span class="phase-weeks">Woche 3–10</span>
+      </div>
+      <p class="phase-name">Umsetzen.</p>
+      <p class="phase-body">
+        Wir greifen direkt in operative Abläufe ein.
+        <strong>Automatisieren, vereinfachen, bauen was fehlt</strong> – gemeinsam mit Ihrem Team, im laufenden Betrieb.
+      </p>
+      <p class="phase-result">Ergebnis: Reaktionszeit runter. Angebotszyklen kürzer. Abschlussquote rauf.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- 07 – PHASE 03 -->
+<div class="panel" id="phase3">
+  <div class="inner">
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-num">Phase 03 / 03</span>
+        <span class="phase-weeks">Woche 11–12</span>
+      </div>
+      <p class="phase-name">Verankern.</p>
+      <p class="phase-body">
+        Alles wird dokumentiert. Ihr Team wird befähigt.
+        <strong>Der Durchlauf läuft nach 90 Tagen ohne uns weiter.</strong>
+        Kein Abhängigkeitsverhältnis.
+      </p>
+      <p class="phase-result">Ergebnis: Kein Rückfall in alte Muster.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- 08 – INVESTMENT -->
+<div class="panel" id="investment">
+  <div class="inner wide">
+    <p class="kicker">Investment</p>
+    <div class="price-layout">
+      <div>
+        <p class="price-num">30K</p>
+        <p class="price-label">Festpreis · 90 Tage · alles inklusive</p>
+        <ul class="inc">
+          <li>Vollständige Analyse Ihrer Vertriebsprozesse</li>
+          <li>Operative Umsetzung direkt mit Ihrem Team</li>
+          <li>Automatisierungen und Prozessbauten</li>
+          <li>Übergabe-Playbook und Dokumentation</li>
+          <li>Kein Stundensatz. Kein Scope-Creep.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="commit">
+          <p class="commit-label">Unser Commitment</p>
+          <p>
+            Wir definieren zu Beginn gemeinsam messbare Ziele –
+            Reaktionszeit, Angebotsdurchlaufzeit, Abschlussquote.<br><br>
+            Erreichen wir diese Ziele bis Woche 10 nicht,
+            <strong>arbeiten wir kostenfrei weiter, bis wir es tun.</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- 09 – CTA -->
+<div class="panel center" id="cta">
+  <div class="inner narrow">
+    <p class="kicker">30 Minuten — unverbindlich</p>
+    <h2>Finden Sie heraus,<br>wo Aufträge<br><em>liegenbleiben.</em></h2>
+    <p class="body-l" style="margin: 0 auto;">
+      Kein Pitch. Erste ehrliche Einschätzung, ob der Vertriebsdurchlauf bei Ihnen Sinn macht.
+    </p>
+    <a class="btn" href="#">Gespräch anfragen →</a>
+  </div>
+</div>
+
+
+<footer>
+  <a class="logo" href="#">Selle<span>rate</span></a>
+  <p>© 2025 Sellerate</p>
+</footer>
+
+</body>
+</html>

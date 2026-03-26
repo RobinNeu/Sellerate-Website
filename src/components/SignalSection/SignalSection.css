@@ -1,0 +1,76 @@
+.signal-section {
+    margin-bottom: 12rem;
+}
+
+.signal-section-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+@media (min-width: 900px) {
+    .signal-section-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+    }
+}
+
+.signal-section-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--neon-accent);
+    margin-bottom: 1.25rem;
+}
+
+.signal-section-headline {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 1.5rem;
+}
+
+.signal-section-body {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-gray-400);
+    margin-bottom: 2rem;
+}
+
+.signal-section-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.signal-section-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--text-gray-400);
+}
+
+.signal-section-list li::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--neon-accent);
+    box-shadow: 0 0 8px var(--neon-accent);
+    flex-shrink: 0;
+}
+
+/* SignalRadar fills the GlassPanel naturally */
+.signal-section-widget .signal-radar-card {
+    height: 100%;
+    min-height: 480px;
+}

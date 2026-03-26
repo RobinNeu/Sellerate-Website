@@ -1,0 +1,35 @@
+/* 
+  We rely 95% on the global native Startseite CSS 
+  (HeroSection, EvidenceSection, SignalSection, ChecklistSection, ShredderSection) 
+  which are directly imported into the TSX file.
+
+  This file only contains simple helper grids to prevent inline-heavy TSX.
+*/
+
+.ad-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.ad-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 900px) {
+    .ad-grid-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+    .ad-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .ad-evidence-split {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+}

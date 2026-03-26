@@ -1,0 +1,56 @@
+.calculator-section {
+    margin-bottom: 12rem;
+}
+
+.calculator-section-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.calculator-section-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--neon-accent);
+    margin-bottom: 1.25rem;
+}
+
+.calculator-section-headline {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 1.25rem;
+}
+
+.calculator-section-body {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-gray-400);
+    margin-bottom: 3rem;
+    max-width: 520px;
+}
+
+.calculator-section-card {
+    width: 100%;
+}
+
+/* Override PipelineCalculator's internal glass-panel padding when used here */
+.calculator-section-card .glass-panel {
+    padding: 2.5rem;
+}
+
+.calculator-section-hint {
+    margin-top: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #6b7280;
+    text-align: center;
+    line-height: 1.5;
+}
